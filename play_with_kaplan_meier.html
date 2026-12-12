@@ -429,15 +429,15 @@
 
 <header>
   <div class="logo-area">
-    <img src="https://pdufour-sys.github.io/sdx_ame_edc/SynDevRxLogo.jpg" alt="SynDevRx" onerror="this.style.display='none'">
+    <img src="SynDevRxLogo.jpg" alt="SynDevRx" onerror="this.style.display='none'">
     <div class="divider"></div>
-    <span class="site-title">Amelia-1 EDC Data</span>
+    <span class="site-title">Amelia-1 EDC Data of 10/27/26</span>
   </div>
   <span class="page-title">Play with Kaplan-Meier, data from Amelia-1 Capivasertib (at 36 and 49)</span>
 </header>
 
 <div class="breadcrumb">
-  <a href="https://pdufour-sys.github.io/sdx_ame_edc/">Home</a>
+  <a href="https://pdufour-sys.github.io/sdx_0103_261027/" target="_top">Home</a>
   <span class="sep">›</span>
   <span class="current">Play with Kaplan-Meier, data from Amelia-1 Capivasertib (at 36 and 49)</span>
 </div>
@@ -448,6 +448,7 @@
     <div class="panel-header">
       <h2>Patient Status</h2>
       <p>Toggle each patient between PD and Censored</p>
+      <p style="font-size:11px;opacity:.75">SDX-0103 EDC 10/27/26 with patches: tumour assessments after end of study removed; 117-002 C2/C4/C6 taken as PR. PFS from C1D1; censored at last assessment.</p>
     </div>
     <div class="panel-controls">
       <button class="btn-all btn-all-pd" onclick="setAll(1)">All PD</button>
@@ -524,26 +525,29 @@
 <script>
 // ── Data ──────────────────────────────────────────────────────────────────────
 const ORIGINAL = [
-
-{id:"114-002",dur:	1.80698152,pd:	1},
-{id:"110-001",dur:	2.266940452,pd:	1},
-{id:"102-009",dur:	2.299794661,pd:	1},
-{id:"102-010",dur:	2.299794661,pd:	1},
-{id:"106-002",dur:	2.299794661,pd:	1},
-{id:"109-002",dur:	2.332648871,pd:	0},
-{id:"102-014",dur:	3.712525667,pd:	0},
-{id:"102-012",dur:	3.778234086,pd:	0},
-{id:"115-003",dur:	5.420944559,pd:	1},
-{id:"115-004",dur:	5.486652977,pd:	1},
-{id:"117-002",dur:	5.552361396,pd:	0},
-{id:"117-001",dur:	5.585215606,pd:	0},
-{id:"117-003",dur:	5.650924025,pd:	0},
-{id:"111-003",dur:	6.866529774,pd:	0},
-{id:"106-003",dur:	7.326488706,pd:	0},
-{id:"116-001",dur:	7.457905544,pd:	0},
-{id:"104-002",dur:	8.706365503,pd:	1},
-{id:"104-001",dur:	10.80903491,pd:	1},
-
+// SDX-0103 EDC 10/27/26, Capivasertib 36 + 49 mg/m2 (n=19 with a post-baseline tumour assessment;
+// 102-016, 102-017, 111-001 have none and are excluded). PFS from C1D1 (first evexomostat dose), event = first
+// RECIST 1.1 PD, otherwise censored at last assessment; months = days / 30.4375.
+// Patches: A1 tumour assessments after end of study removed; A2 117-002 C2/C4/C6 NE taken as PR.
+{id:"114-002",dur:	1.774127310,pd:	1},
+{id:"110-001",dur:	2.234086242,pd:	1},
+{id:"102-009",dur:	2.266940452,pd:	1},
+{id:"102-010",dur:	2.266940452,pd:	1},
+{id:"106-002",dur:	2.266940452,pd:	1},
+{id:"109-002",dur:	2.299794661,pd:	0},
+{id:"102-014",dur:	3.679671458,pd:	0},
+{id:"102-012",dur:	3.745379877,pd:	0},
+{id:"105-008",dur:	4.993839836,pd:	0},
+{id:"115-003",dur:	5.388090349,pd:	1},
+{id:"115-004",dur:	5.453798768,pd:	1},
+{id:"111-003",dur:	6.833675565,pd:	0},
+{id:"106-003",dur:	7.293634497,pd:	0},
+{id:"116-001",dur:	7.425051335,pd:	0},
+{id:"117-003",dur:	8.246406571,pd:	0},
+{id:"117-001",dur:	8.279260780,pd:	0},
+{id:"117-002",dur:	8.312114990,pd:	1},
+{id:"104-002",dur:	8.673511294,pd:	1},
+{id:"104-001",dur:	10.776180698,pd:	1},
 ];
 
 let patients = ORIGINAL.map(p => ({...p}));
